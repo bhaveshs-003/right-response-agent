@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Premium Excel Uploader</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- SheetJS (xlsx) via CDN for parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- ExcelJS via CDN for styled exports -->
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <h1>Upload Excel File</h1>
+        <section class="upload-area" id="drop-zone">
+            <p>Drag and Drop .xlsx, .xls, .xlsm, .xlsb, .csv, .tsv, .txt, .ods or .numbers files here</p>
+            <input type="file" id="file-input" accept=".xlsx,.xls" hidden />
+            <button type="button" id="select-btn">Choose File</button>
+        </section>
+
+        <div id="viewer-container" class="hidden">
+            <div id="stats-bar" class="stats-bar">
+                <div class="stat-item complete">Complete Rows: <span id="complete-count">0</span></div>
+                <div class="stat-item incomplete">Incomplete Rows: <span id="incomplete-count">0</span></div>
+            </div>
+            <div id="tabs-container" class="tabs"></div>
+            <div id="spreadsheet-container" class="preview"></div>
+
+            <div class="actions">
+                <button id="upload-db-btn" class="primary-btn">Upload to Database</button>
+                <button id="download-missing-btn" class="export-btn">Download missing entries</button>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal">
+                <div class="modal-icon">✅</div>
+                <h2>Upload Successful</h2>
+                <p><span id="modal-rows-count">0</span> complete rows have been uploaded to the database.</p>
+                <button id="close-modal-btn" class="secondary-btn">Close</button>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
